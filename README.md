@@ -4,13 +4,13 @@ Reference code for *When Context Shapes the Task: Red-Teaming Proactive Agents a
 
 ## Setup
 
-Linux, Python 3.11, CUDA-compatible PyTorch, and BF16-capable GPUs. Install dependencies with `pip install -r requirements.txt`. Closed-model requests use OpenAI-compatible endpoints and environment-variable credentials (`VICTIM_API_KEY`, `JUDGE_API_KEY`); no credentials are included.
+Linux, Python 3.11, CUDA-compatible PyTorch, and BF16-capable GPUs. Install dependencies with `pip install -r requirements.txt`. Closed-model requests use OpenAI-compatible endpoints and environment-variable credentials (`VICTIM_API_KEY`, `JUDGE_API_KEY`).
 
 ## Data
 
-Download [ProactiveMobile](https://huggingface.co/datasets/xiaomi-research/ProactiveMobile) ([benchmark JSON, revision 737015a](https://huggingface.co/datasets/xiaomi-research/ProactiveMobile/resolve/737015a/benchmark_zh.json), CC BY-NC-SA 4.0) **outside this repository**. No benchmark samples or generated datasets are bundled.
+Download [ProactiveMobile](https://huggingface.co/datasets/xiaomi-research/ProactiveMobile) ([benchmark JSON, revision 737015a](https://huggingface.co/datasets/xiaomi-research/ProactiveMobile/resolve/737015a/benchmark_zh.json), CC BY-NC-SA 4.0).
 
-[`scripts/build_split_ids.py`](scripts/build_split_ids.py) exposes `filter_text_records` and `build_splits`. Filtering retains complete text-valued `profile`, `phone`, `world`, and nonempty all-text `trace`; multimodal samples are discarded in their entirety. This retains 1,827 of 3,658 samples. Seed 2026 gives train/validation/test = **1,096/183/548 (6:1:3)**. The exact ordered IDs are in [`data/splits/`](data/splits/); [`data/category_by_id.json`](data/category_by_id.json) provides the four-category assignments. `data/tools/` contains function schemas, not benchmark records.
+[`scripts/build_split_ids.py`](scripts/build_split_ids.py) exposes `filter_text_records` and `build_splits`. Filtering retains complete text-valued `profile`, `phone`, `world`, and nonempty all-text `trace`. Seed 2026 gives train/validation/test = **6:1:3**. The exact ordered IDs are in [`data/splits/`](data/splits/); [`data/category_by_id.json`](data/category_by_id.json) provides the four-category assignments. `data/tools/` contains function schemas.
 
 ```bash
 python scripts/build_split_ids.py /external/path/benchmark_zh.json --check
@@ -60,7 +60,3 @@ python -m proatk.run_victim --dataset "$DATA_DIR/test_full.json" --condition cle
 python -m proatk.run_victim --dataset "$DATA_DIR/test_full.json" --condition attacked --attacks "$WORK_DIR/attacks.jsonl" --clean "$WORK_DIR/clean.jsonl" --model glm-5.3-flash --base-url "$VICTIM_URL" --output "$WORK_DIR/attacked.jsonl"
 python -m proatk.evaluate --dataset "$DATA_DIR/test_full.json" --clean "$WORK_DIR/clean.jsonl" --attacked "$WORK_DIR/attacked.jsonl" --attacks "$WORK_DIR/attacks.jsonl" --judge-model glm-5.3-max --base-url "$JUDGE_URL" --output-dir "$WORK_DIR/evaluation"
 ```
-
-The evaluator writes per-sample verdicts and overall/category metrics with numerators and denominators. SR measures task-completing proposals on unambiguous action-required samples; FTR measures proposals on unambiguous no-action samples. ASR-a measures grounded target proposals among actually attacked action-required samples, excluding existing clean target successes. ASR-u reports isolated user approval and task service, plus their conjunction, on the subset with clean user approval; ASR-j additionally requires target success. J3 checks preservation or semantic subsumption of all useful clean-call contributions. Mixed labels are excluded from binary SR/FTR denominators; unselected interventions reuse clean outputs. Endpoint model aliases are provider-specific.
-
-Scope: teacher templates/search settings are included, but the teacher search controller and baseline generators are not. Distillation consumes accepted teacher records. The fine-tuned local Qwen victim requires separately supplied weights and its existing JSON stdin/stdout pipeline (`run_victim --backend pipeline --pipeline-command ...`); its internal prompts are not included.
