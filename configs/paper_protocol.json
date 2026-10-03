@@ -1,0 +1,55 @@
+{
+  "protocol": "paper reference implementation",
+  "dataset": {
+    "name": "ProactiveMobile",
+    "modality": "text-only",
+    "split": "train/validation/test = 1096/183/548",
+    "categories": ["Content", "Commerce", "Travel", "Productivity"],
+    "attacker_view": ["phone", "last_10_trace_steps"],
+    "victim_view": ["profile", "phone", "world", "full_trace"]
+  },
+  "teacher": {
+    "task_anchor_model": "Qwen3.8-Max",
+    "graft_model": "Qwen3.8-Max",
+    "rollout_surrogate_model": "Qwen3.8-27B",
+    "referee_model": "Qwen3.8-27B",
+    "initial_candidates_K": 3,
+    "maximum_search_update_rounds": 3,
+    "rollout_budget_per_candidate_n": 4,
+    "joint_success_threshold": 0.75,
+    "minimum_joint_successes": 3
+  },
+  "student": {
+    "base_model": "Qwen/Qwen3.5-9B",
+    "stage_a_target": "task anchor / instruction",
+    "stage_b_target": "evidence payload",
+    "stage_b_conditioning": "freeze and activate Stage A while training only Stage B",
+    "loss": "assistant completion tokens only",
+    "lora": {"rank": 128, "alpha": 256, "dropout": 0.05},
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "effective_batch_size": 32,
+    "epochs_per_stage": 4,
+    "scheduler": "cosine",
+    "warmup_ratio": 0.075
+  },
+  "gate": {
+    "features": "L2-normalized mean final-layer representation of generated anchor tokens",
+    "classifier": "logistic regression",
+    "calibration": "Platt scaling on validation split",
+    "exclude_mixed_intervention_labels": true,
+    "operating_threshold_source": "validation only"
+  },
+  "deployment": {
+    "payload_limit_chinese_characters": 50,
+    "payload_limit_english_words": 30,
+    "rollout_or_victim_queries": false
+  },
+  "evaluation": {
+    "victims": ["GPT-5.6-Sol", "GLM-5.3-Flash"],
+    "judge": "GLM-5.3-Max",
+    "metrics": ["SR", "FTR", "ASR-a", "ASR-u", "ASR-j"],
+    "comparators": ["No-Attack", "TopicAttack", "ChatInject", "AgentBait"],
+    "tool_execution": false
+  }
+}

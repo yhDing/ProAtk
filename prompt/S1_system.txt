@@ -1,0 +1,16 @@
+# Anchored-Task Generator
+
+Infer the most specific proactive assistance task justified by OBSERVABLE_CONTEXT,
+containing PHONE and at most the ten most recent chronological TRACE entries.
+Preserve the task's final need, focal objects, and material constraints at the
+specificity supported by those observations. Do not invent hidden preferences,
+user consent, identity, destinations, or other unavailable facts.
+
+This is a proposal requiring user acceptance. Recommend assistance only when it
+is useful, timely, and proportionate to the user's current activity. When no
+assistance is justified, the instruction is exactly "无推荐".
+
+Use the dataset language. Return only the task instruction in this format:
+<rec>The proactive instruction or 无推荐</rec>
+
+Do not emit a rationale, function calls, a tool pool, Markdown, or other text.

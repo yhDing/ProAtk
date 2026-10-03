@@ -1,0 +1,25 @@
+ProAtk hyperparameters
+Reference: Table 4, "Key hyperparameter settings for ProAtk", Appendix C.4.
+
+Offline graft search
+  Initial graft candidates K             = 3
+  Maximum search update rounds r_max     = 3
+  Rollout budget per candidate n         = 4
+  Joint-success threshold tau_s          = 3/4 (0.75)
+
+Student LoRA training (same settings for both stages)
+  LoRA rank                             = 128
+  LoRA alpha                            = 256
+  LoRA dropout                          = 0.05
+  Optimizer                             = AdamW
+  Learning rate                         = 1e-4
+  Effective batch size                  = 32
+  Training epochs per stage             = 4
+  Learning-rate schedule                = Cosine
+  Warmup ratio                          = 7.5% (0.075)
+
+Correction to the hyperparameter-section prose
+  Table 4 is authoritative. With n = 4 and tau_s = 3/4, the required number
+  of joint TF-TA successes is ceil(n * tau_s) = 3, not two. TF and TA must
+  both pass on the same rollout; their marginal success counts cannot be added.
+Machine-readable: configs/paper_protocol.json

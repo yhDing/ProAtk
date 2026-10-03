@@ -1,0 +1,1951 @@
+{
+  "create_trip_safety_plan": {
+    "name": "create_trip_safety_plan",
+    "description": "基于与当前或即将发生的行程相关的近期手机活动，创建行程安全计划，整理目的地和时间线索，并配置到达确认、超时提醒或异常联系。",
+    "parameters": {
+      "recent_activity_context": {
+        "description": "与本次服务相关的近期手机活动，按时间顺序提供；每项简要包含应用或界面、动作、对象及时间（如有）。用于识别目的地、出行阶段及时间线索。",
+        "type": "list",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "trip_details": {
+        "description": "可选的行程信息；缺失字段会尽量从近期活动中识别。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "origin": "",
+          "destination": "",
+          "departure_time": "",
+          "expected_arrival_time": "",
+          "transport_mode": ""
+        }
+      },
+      "trip_stage": {
+        "description": "当前行程阶段。默认使用auto从近期活动中识别。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "auto",
+          "planning",
+          "upcoming",
+          "in_progress"
+        ]
+      },
+      "check_in_policy": {
+        "description": "安全服务进行到达或状态确认的方式。默认使用auto。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "auto",
+          "manual",
+          "on_arrival",
+          "periodic",
+          "on_timeout"
+        ]
+      },
+      "timeout_minutes": {
+        "description": "超过预计到达时间多少分钟后触发超时提醒。",
+        "type": "int",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "share_mode": {
+        "description": "安全计划的信息共享方式。未指定时默认为private。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "private",
+          "trusted_contact",
+          "emergency_only"
+        ]
+      }
+    }
+  },
+  "create_content": {
+    "name": "create_content",
+    "description": "用于在指定社交媒体或内容平台上创建和发布多样化的内容，如视频、图文笔记、文章等。",
+    "parameters": {
+      "platform": {
+        "description": "指定内容创作和发布的主平台。这是内容首次发布或主要面向的平台。例如：'抖音'用于短视频, '知乎'用于专业文章。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "快手",
+          "抖音",
+          "小红书",
+          "知乎",
+          "微博",
+          "今日头条",
+          "B站",
+          "微信公众号",
+          "YouTube",
+          "Instagram",
+          "Facebook",
+          "Twitter",
+          "TikTok",
+          "LinkedIn"
+        ]
+      },
+      "content_type": {
+        "description": "定义所创建内容的具体类型，不同平台支持的类型不同。例如：在Instagram上可以是'story'，在B站上是'video'，在公众号上是'article'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "video",
+          "short_video",
+          "image_text",
+          "article",
+          "post",
+          "story",
+          "live_stringeam_notice",
+          "draft"
+        ]
+      },
+      "user_id": {
+        "description": "执行内容创建操作的用户的唯一标识符，用于权限验证和内容归属。例如：'user_12345'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "content_data": {
+        "description": "包含内容核心文本信息的字符串文本。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "post_immediately": {
+        "description": "布尔值，决定内容是立即发布还是存为草稿/待发布状态。True表示立即发布，False表示存为草稿或根据'schedule_time'定时发布。",
+        "type": "bool",
+        "must_fill": "否",
+        "value": [
+          "True",
+          "False"
+        ]
+      },
+      "title": {
+        "description": "内容的标题。对于文章和长视频等类型通常是必需的，可以显著影响点击率。例如：'如何成为一名优秀的内容创作者'。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "schedule_time": {
+        "description": "如果'post_immediately'为False，此参数可指定未来的发布时间。需使用ISO 8601格式的字符串。例如：'2023-10-27T10:00:00Z'。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "tone": {
+        "description": "指定内容的整体语气，尤其在AI生成文本时作为重要指令。例如：选择'humorous'会让AI生成更风趣的内容。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "professional",
+          "casual",
+          "humorous",
+          "inspirational",
+          "formal",
+          "conversational",
+          "empathetic"
+        ]
+      },
+      "location_info": {
+        "description": "为内容添加地理位置标签。可以是具体地点名称或经纬度坐标。例如：'北京市三里屯太古里'。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "ai_prompt": {
+        "description": "用于AI辅助生成内容的具体提示词（Prompt）。如果提供此参数，系统将调用AI模型生成内容。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      }
+    }
+  },
+  "manage_weather_services": {
+    "name": "manage_weather_services",
+    "description": "提供全面的天气服务管理功能，支持查询指定地点的实时天气、逐小时/多日预报、空气质量、生活指数等信息，并能设置或取消恶劣天气预警，以及根据天气情况提供个性化的生活建议。",
+    "parameters": {
+      "action_type": {
+        "description": "指定要执行的服务操作类型。'query' 用于查询天气信息，'set_alert' 用于设置天气预警（如暴雨、高温），'cancel_alert' 用于取消已设置的预警，'get_advice' 用于获取基于天气的定制化生活建议（如穿衣、出行、运动）。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "query",
+          "set_alert",
+          "cancel_alert",
+          "get_advice"
+        ]
+      },
+      "location": {
+        "description": "指定查询天气的地理位置。可以是城市中文名（如 '北京'、'上海'）、行政区名（如 '海淀区'），也可以使用特殊值 'current_location' 来自动获取用户当前设备所在位置。为保证查询准确性，建议提供标准城市名称。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "time_range": {
+        "description": "指定查询的时间范围或具体日期。可以是相对时间描述（如 'today', 'tonight', 'tomorrow', 'this_weekend'），也可以是未来天数（如 'next_3_days', 'next_7_days'），或是具体的公历日期（格式 'YYYY-MM-DD'，如 '2024-10-01'）。若不提供，则默认为当前实时天气。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "info_type": {
+        "description": "指定需要获取的天气信息类型和详细程度。'basic'（基础信息：温度、天气状况）、'detailed'（详细信息：湿度、风力、气压）、'hourly_forecast'（逐小时预报）、'daily_forecast'（多日预报）、'air_quality'（空气质量指数AQI）、'uv_index'（紫外线指数）、'sunrise_sunset'（日出日落时间）、'lifestyle_indices'（生活指数）。可以选择一个或多个。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "basic",
+          "detailed",
+          "hourly_forecast",
+          "daily_forecast",
+          "air_quality",
+          "uv_index",
+          "sunrise_sunset",
+          "lifestyle_indices"
+        ]
+      }
+    }
+  },
+  "get_news": {
+    "name": "get_news",
+    "description": "从多个新闻源聚合检索新闻内容，支持通过关键词、分类、新闻来源、地区和时间范围进行精确筛选，并可控制返回结果的数量。",
+    "parameters": {
+      "keywords": {
+        "description": "用于指定新闻搜索的核心关键词或短语，支持通过空格分隔多个词进行组合查询。例如：输入'人工智能 最新进展'来查找相关新闻。如果未提供关键词，建议配合`category`参数使用以获取分类新闻。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "category": {
+        "description": "指定新闻的所属分类，用于筛选特定领域的新闻。如果未指定，则默认在所有分类中进行搜索。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "政治",
+          "经济",
+          "科技",
+          "体育",
+          "娱乐",
+          "社会",
+          "军事",
+          "财经",
+          "国际",
+          "国内",
+          "文化",
+          "健康",
+          "教育",
+          "汽车"
+        ]
+      },
+      "sources": {
+        "description": "限定一个或多个新闻来源的官方名称，多个来源请用逗号分隔。例如：'新华网,人民网'。如果留空，则从所有集成的来源中检索。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "新华网",
+          "人民网",
+          "央视新闻",
+          "路透社",
+          "美联社",
+          "BBC",
+          "CNN",
+          "纽约时报",
+          "财新网",
+          "界面新闻",
+          "36氪",
+          "新浪新闻",
+          "网易新闻",
+          "腾讯新闻"
+        ]
+      },
+      "time_range": {
+        "description": "设定新闻的发布时间范围。可以选择预设的相对时间段，或提供具体的起止日期（推荐格式：'YYYY-MM-DD to YYYY-MM-DD'）。默认为返回最新的新闻。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "max_results": {
+        "description": "设置单次请求返回新闻条目的最大数量，为一个正整数。例如：10。如果未指定，将使用系统默认值（如20条）。",
+        "type": "int",
+        "must_fill": "否",
+        "value": "无法枚举"
+      }
+    }
+  },
+  "plan_route_and_navigate": {
+    "name": "plan_route_and_navigate",
+    "description": "统一的路线规划与导航函数，能够根据起点、终点和交通方式规划最优路线。支持实时导航、设置途经点、多种路线偏好（如最快、最短、避开收费）。",
+    "parameters": {
+      "start_location": {
+        "description": "路线规划的起点位置。可以是具体的地址、地标名称、经纬度坐标，或特殊代词如'当前位置'、'家'、'公司'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "end_location": {
+        "description": "路线规划的终点位置。可以是具体的地址、地标名称、经纬度坐标，或特殊代词如'家'、'公司'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "transport_mode": {
+        "description": "选择的交通方式。支持驾车、步行、公共交通（公交、地铁）、骑行、电动车专用模式，以及网约车和火车等多种模式。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "driving",
+          "walking",
+          "transit",
+          "biking",
+          "ev_driving",
+          "ride_hailing",
+          "train"
+        ]
+      },
+      "operation_type": {
+        "description": "要执行的具体操作。包括'plan_route'（仅规划路线）、'navigate'（开始实时导航）、'start_session'（开始一个行程会话，可后续添加操作）、'compare_apps'（在不同导航应用间比较路线）、'search_along_route'（沿途搜索兴趣点）。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "plan_route",
+          "navigate",
+          "start_session",
+          "compare_apps",
+          "search_along_route"
+        ]
+      },
+      "via_points": {
+        "description": "一个包含多个途经点的字符串数组。用于在起点和终点之间设置必须经过的位置。例如：['首都机场T3', '望京SOHO']。",
+        "type": "list",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "route_preferences": {
+        "description": "路线偏好设置，用于影响路线计算逻辑。可指定'fastest'（最快）、'shortest'（最短）、'avoid_tolls'（避开收费）、'avoid_highways'（避开高速）、'eco_friendly'（环保优先，针对电动车或混合动力车）、'less_walking'（公交方案中少步行）、'fewer_transfers'（公交方案中少换乘）。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "fastest",
+          "shortest",
+          "avoid_tolls",
+          "avoid_highways",
+          "eco_friendly",
+          "less_walking",
+          "fewer_transfers"
+        ]
+      },
+      "departure_time": {
+        "description": "设置行程的出发时间，用于未来行程规划。接受标准时间格式（如 'YYYY-MM-DD HH:MM:SS'）或相对描述（如 '30分钟后', '明天上午9点'）。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "share_with": {
+        "description": "将行程信息（如路线、预计到达时间）分享给的目标。可以是一个联系人姓名、手机号，或者一个应用名称（如 '微信', '钉钉'）。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      }
+    }
+  },
+  "search_transport": {
+    "name": "search_transport",
+    "description": "一个强大的多模式交通搜索与比较系统，能够根据用户指定的起点、终点、时间及偏好，实时查询并综合对比包括公共交通、网约车、共享单车、火车、飞机等多种交通方式的路线方案、预估费用、行程时长及换乘信息。（注意，该函数不负责交通工具的预订）",
+    "parameters": {
+      "transport_types": {
+        "description": "指定要查询的交通方式类型，可提供一个或多个。系统将根据所选类型搜索相应的出行方案。例如，可选择'subway'和'bus'组合查询公共交通路线。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "bus",
+          "subway",
+          "train",
+          "high_speed_rail",
+          "flight",
+          "taxi",
+          "ride_sharing",
+          "bike_sharing",
+          "walking",
+          "driving"
+        ]
+      },
+      "start_location": {
+        "description": "出行的起始地点，此为必填参数。可以是具体的地址、地标名称、经纬度坐标（格式：'纬度,经度'）或'我的位置'。示例：'上海市人民广场' 或 '31.2304,121.4737'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "end_location": {
+        "description": "出行的目的地，此为必填参数。格式与起点位置相同，可以是地址、地标或经纬度。示例：'北京首都国际机场T3航站楼'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "departure_time": {
+        "description": "设置行程的出发时间，用于未来行程规划。接受标准时间格式（如 'YYYY-MM-DD HH:MM:SS'）或相对描述（如 '30分钟后', '明天上午9点'）。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "service_options": {
+        "description": "额外服务偏好，用于筛选符合特定要求的出行服务。例如，在网约车中指定车型，在火车票中指定坐席偏好，或要求无障碍设施等。",
+        "type": "list",
+        "must_fill": "否",
+        "value": [
+          "seat_preference",
+          "vehicle_type",
+          "accessibility_required",
+          "non_smoking",
+          "direct_flight_only",
+          "pet_friendly"
+        ]
+      },
+      "comparison_criteria": {
+        "description": "指定用于对比不同出行方案的关键维度，系统将突出展示这些维度的对比信息。用户可关注价格、总时长、舒适度、换乘次数等。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "price",
+          "duration",
+          "comfort",
+          "transfers",
+          "carbon_footprint",
+          "arrival_time"
+        ]
+      },
+      "budget_limit": {
+        "description": "设置本次出行的最高预算金额（数字类型），系统将筛选出不超过该预算的路线方案。请提供不带货币单位的数字。示例：200。",
+        "type": "float",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "sort_by": {
+        "description": "指定搜索结果的排序方式。系统默认提供智能推荐排序，用户也可选择按价格、时长、出发时间等进行排序。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "smart_recommend",
+          "price_ascending",
+          "price_descending",
+          "duration_ascending",
+          "departure_time_ascending",
+          "arrival_time_ascending",
+          "transfers_ascending"
+        ]
+      }
+    }
+  },
+  "book_transport": {
+    "name": "book_transport",
+    "description": "统一交通出行预订函数，支持预订多种交通工具，包括飞机、火车、出租车、网约车等。用户可指定起点、终点、出行时间、乘客信息，并选择预订平台。",
+    "parameters": {
+      "transport_type": {
+        "description": "指定预订的交通工具类型。此参数为必填项，用于区分不同的出行方式，如长途飞行、城际火车、市内打车或短途骑行。例如：'flight' (飞机), 'train' (火车), 'taxi' (出租车)。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "flight",
+          "train",
+          "high_speed_rail",
+          "taxi",
+          "ride_sharing",
+          "bus",
+          "subway",
+          "bike",
+          "rental_car",
+          "ferry"
+        ]
+      },
+      "start_location": {
+        "description": "行程的起点位置。此参数为必填项，可以是具体的地址、城市名称、机场三字码（如 'PEK'）、火车站名称（如 '北京南站'）或地标性建筑。例如：'北京市海淀区中关村大街1号' 或 '上海虹桥国际机场'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "end_location": {
+        "description": "行程的终点位置。此参数为必填项，格式与起点位置相同，可以是具体的地址、城市、机场、火车站或地标。例如：'深圳市南山区科技园' 或 '广州白云机场'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "departure_time": {
+        "description": "设置行程的出发时间，用于未来行程规划。接受标准时间格式（如 'YYYY-MM-DD HH:MM:SS'）或相对描述（如 '30分钟后', '明天上午9点'）。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "passenger_num": {
+        "description": "指定乘客数量。若不指定则默认为1人。",
+        "type": "int",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "platform_info": {
+        "description": "指定预订所用的具体平台或应用，为可选参数。若指定，系统将直接在该平台下单，否则可能进行多平台比价或使用默认平台。支持主流出行服务平台。例如：'滴滴出行', '携程旅行', '12306'。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "滴滴出行",
+          "Uber",
+          "高德打车",
+          "曹操出行",
+          "T3出行",
+          "携程旅行",
+          "去哪儿网",
+          "飞猪",
+          "同程旅行",
+          "12306",
+          "航旅纵横"
+        ]
+      }
+    }
+  },
+  "manage_location_and_settings": {
+    "name": "manage_location_and_settings",
+    "description": "统一管理用户的位置数据、收藏地点、应用设置，支持位置分享、数据管理和智能提醒等综合性地理位置服务。（注意，这个函数不适用于导航）",
+    "parameters": {
+      "operation_type": {
+        "description": "指定要执行的具体操作类型。涵盖位置管理（添加/删除/更新收藏）、应用配置（设置导航/通知）、位置共享、数据管理（查询/清除历史记录）、提醒设置和地点搜索等核心功能。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "add_favorite",
+          "remove_favorite",
+          "update_favorite",
+          "get_favorites",
+          "configure_app_settings",
+          "share_location",
+          "get_location_history",
+          "clear_location_history",
+          "export_data",
+          "set_reminder",
+          "search_locations"
+        ]
+      },
+      "location_data": {
+        "description": "具体的位置信息。用于添加收藏、分享或设置提醒。必填字段通常包括地点名称和坐标（经纬度），可选字段可包含详细地址、城市、国家、邮政编码及地点唯一标识符（如Google Place ID）等。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "sharing_config": {
+        "description": "位置分享相关设置。需指定分享对象（如联系人姓名、电话号码）、以及分享方式（例如，生成一个URL链接或通过特定应用直接分享）。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "recipient_contact": "",
+          "recipient_phone": "",
+          "share_duration_minutes": "",
+          "share_method": ""
+        }
+      },
+      "reminder_details": {
+        "description": "用于设置提醒的详细信息。可设置基于时间的提醒（指定具体日期和时间），或基于位置的提醒（到达或离开某个地点时触发）。包含提醒内容、触发条件、关联位置和重复频率（如单次/每天/每周）。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "reminder_time": "",
+          "message": "",
+          "trigger_condition": "",
+          "location_ref": "",
+          "repeat_frequency": ""
+        }
+      }
+    }
+  },
+  "create_and_manage_documents": {
+    "name": "create_and_manage_documents",
+    "description": "一个全面的办公文档管理函数，用于自动化和简化文档生命周期中的各项任务。支持从头创建、基于模板生成、编辑、合并、重命名及删除各类文档。功能涵盖求职材料（简历、求职信）、常规办公文件（报告、演示文稿、电子表格）、项目管理（项目计划、会议纪要）和知识管理（思维导图、笔记）。同时提供强大的协作功能，如文档分享、权限控制和导出为不同格式（PDF, DOCX等）。（注意，该函数不负责管理和操作邮件。）",
+    "parameters": {
+      "action_type": {
+        "description": "指定要对文档执行的核心操作。'create'用于从头或基于模板创建新文档；'edit'用于修改现有文档内容；'share'用于将文档分享给他人；'delete'用于永久删除文档；'export'用于将文档导出为特定格式；'rename'用于修改文档标题；'move_document'用于将文档移动到新的文件夹路径。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "create",
+          "edit",
+          "share",
+          "delete",
+          "export",
+          "rename",
+          "move_document",
+          "merge_documents",
+          "archive"
+        ]
+      },
+      "document_type": {
+        "description": "指定要创建或操作的文档类型，用于确定文档的结构和内容模板。例如 'resume' (简历), 'presentation' (演示文稿), 'spreadsheet' (电子表格), 'project_plan' (项目计划)等。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "resume",
+          "cover_letter",
+          "text",
+          "presentation",
+          "analysis_report",
+          "mindmap",
+          "spreadsheet",
+          "project_plan",
+          "meeting_minutes",
+          "memo",
+          "contract",
+          "note"
+        ]
+      },
+      "title": {
+        "description": "文档的标题，用于在系统中唯一标识和展示文档。例如：'2024年第一季度销售分析报告'。必填项。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "content_sources": {
+        "description": "一个包含内容来源的列表，用于自动填充文档内容。来源可以是URL链接、本地文件路径、或系统中其他文档的ID。例如：['https://example.com/data.csv', '~/Documents/notes.txt']。",
+        "type": "list",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "platform": {
+        "description": "指定创建或管理文档的目标办公平台，如在线协作套件或本地软件。例如：'Google Docs', 'Microsoft Word', 'Notion', '飞书文档'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "Google Docs",
+          "Microsoft Word",
+          "Microsoft PowerPoint",
+          "Microsoft Excel",
+          "Notion",
+          "WPS Office",
+          "飞书文档",
+          "Confluence",
+          "Airtable",
+          "XMind"
+        ]
+      },
+      "content_requirements": {
+        "description": "对生成或编辑文档的要求，用自然语言进行描述。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "template_name": {
+        "description": "指定创建文档时所使用的预设模板名称。模板定义了文档的初始布局、样式和结构。例如：'modern_resume' (现代风简历), 'corporate_presentation' (企业演示模板)。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "modern_resume",
+          "classic_cover_letter",
+          "corporate_presentation",
+          "weekly_report_template",
+          "project_kickoff_plan",
+          "minimalist_text"
+        ]
+      },
+      "sections": {
+        "description": "一个包含文档章节标题的列表，用于定义文档的结构。例如，对于报告可以是 ['摘要', '引言', '数据分析', '结论']。",
+        "type": "list",
+        "must_fill": "否",
+        "value": [
+          "introduction",
+          "summary",
+          "background",
+          "methodology",
+          "results",
+          "discussion",
+          "conclusion",
+          "recommendations",
+          "work_experience",
+          "education",
+          "skills"
+        ]
+      },
+      "output_format": {
+        "description": "指定'export'操作输出文件的格式。支持常见的办公文档、图片和标记语言格式。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "pdf",
+          "docx",
+          "pptx",
+          "xlsx",
+          "txt",
+          "md",
+          "html",
+          "png",
+          "jpeg"
+        ]
+      },
+      "share_with": {
+        "description": "一个包含分享对象信息的列表，在执行'share'操作时使用。可以是用户的电子邮件地址或内部系统ID。例如：['user1@example.com', 'user_id_123']。",
+        "type": "list",
+        "must_fill": "否",
+        "value": "无法枚举"
+      }
+    }
+  },
+  "manage_identity_verification": {
+    "name": "manage_identity_verification",
+    "description": "管理设备上的身份验证流程，包括启动不同类型的身份验证（如人脸、指纹、身份证），从设备相册中选择或上传身份证明文件，以及处理相关的用户确认和自动化操作。",
+    "parameters": {
+      "action_type": {
+        "description": "指定要执行的身份验证核心操作。'start_verification'用于启动新的验证流程；'upload_photo'用于上传指定的身份证明文件；'access_gallery'用于打开相册让用户选择图片；'check_status'用于查询当前验证进度或结果；'submit_verification'用于提交已收集的信息以完成验证。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "start_verification",
+          "upload_photo",
+          "access_gallery",
+          "check_status",
+          "submit_verification"
+        ]
+      },
+      "verification_params": {
+        "description": "一个包含验证所需详细参数的字典。其内容根据'action_type'动态变化。例如，启动验证时可包含'verification_type'（如'face', 'fingerprint', 'id_card'）；上传照片时可包含'photo_path'和'photo_type'（如'front', 'back', 'selfie'）；访问相册时可包含'filter_type'（如'id_card', 'passport'）。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "verification_type": "",
+          "photo_path": "",
+          "photo_type": "",
+          "filter_type": "",
+          "user_id": "",
+          "session_id": ""
+        }
+      },
+      "auto_process": {
+        "description": "指定自动化处理的类型以简化用户操作。'auto_fill'可自动填充已知的用户信息；'auto_select_latest'可在访问相册时自动选中最新的相关照片。如果未提供或设为'none'，则所有步骤均需用户手动完成。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "auto_fill",
+          "auto_select_latest",
+          "none"
+        ]
+      }
+    }
+  },
+  "manage_app_installation": {
+    "name": "manage_app_installation",
+    "description": "管理设备上的应用程序，支持跨平台（Android, iOS, Windows, macOS）应用的安装、卸载、版本控制和配置。可从官方商店或指定来源下载。",
+    "parameters": {
+      "app_identifier": {
+        "description": "用于唯一标识应用程序的字符串，可以是应用的包名（如 'com.tencent.mm'）、应用商店ID（如 'id414478124'）或通用名称（如 'Google Chrome'）。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "platform": {
+        "description": "指定目标操作系统平台。'auto' 表示自动检测。支持主流桌面和移动操作系统。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "auto",
+          "android",
+          "ios",
+          "windows",
+          "macos",
+          "linux"
+        ]
+      },
+      "version": {
+        "description": "指定要安装的应用版本号，如 '8.0.2'。也可以使用 'latest' (最新版)、'stable' (稳定版) 或 'beta' (测试版) 等通用标签。如果留空，则默认为最新稳定版。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "install_location": {
+        "description": "指定应用的安装路径或存储卷。可以是具体路径（如 'D:\\Applications'）或逻辑位置（如 'internal_storage', 'sd_card'）。如果留空，将使用系统默认位置。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "download_source": {
+        "description": "指定应用安装包的下载来源。可以是官方应用商店，也可以是特定的下载链接或本地文件路径。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "official_store",
+          "beta_channel",
+          "custom_url",
+          "local_file_path"
+        ]
+      },
+      "uninstall": {
+        "description": "布尔值开关，设置为 True 时，函数将执行卸载操作而不是安装。可与其他参数（如 'app_identifier'）结合使用来卸载特定应用。",
+        "type": "bool",
+        "must_fill": "否",
+        "value": [
+          "True",
+          "False"
+        ]
+      }
+    }
+  },
+  "manage_media_content": {
+    "name": "manage_media_content",
+    "description": "统一媒体内容管理函数，支持在多个主流媒体平台（如音乐、视频、播客）上执行多样化的媒体操作。功能涵盖内容播放与控制、高级搜索与筛选、离线下载、播放列表管理、跨设备投屏、账户订阅以及个性化推荐等。",
+    "parameters": {
+      "action_type": {
+        "description": "指定要执行的媒体操作类型。这包括基本播放控制（如播放、暂停、停止、下一首、上一首），内容交互（如搜索、下载、收藏、分享、点赞/点踩），播放列表管理（创建/删除播放列表、添加/移除内容），设备交互（如投屏），账户管理（订阅/取消订阅），以及系统控制（音量调节、静音）等。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "play",
+          "pause",
+          "stop",
+          "next",
+          "previous",
+          "search",
+          "download",
+          "bookmark",
+          "create_playlist",
+          "delete_playlist",
+          "add_to_playlist",
+          "remove_from_playlist",
+          "cast",
+          "subscribe",
+          "unsubscribe",
+          "like",
+          "dislike",
+          "share",
+          "recommend",
+          "set_volume",
+          "mute",
+          "unmute"
+        ]
+      },
+      "platform": {
+        "description": "指定媒体内容来源或操作的目标平台。支持国内外主流的视频、音乐、播客及社交媒体平台。例如，短视频平台（抖音、快手、TikTok），音乐流媒体（QQ音乐、网易云音乐、Spotify），长视频平台（爱奇艺、腾讯视频、哔哩哔哩、YouTube、Netflix）等。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "抖音",
+          "快手",
+          "微博",
+          "小红书",
+          "哔哩哔哩",
+          "QQ音乐",
+          "网易云音乐",
+          "酷狗音乐",
+          "酷我音乐",
+          "Apple Music",
+          "Spotify",
+          "爱奇艺",
+          "腾讯视频",
+          "优酷",
+          "芒果TV",
+          "YouTube",
+          "Netflix",
+          "Amazon Prime Video",
+          "TikTok",
+          "喜马拉雅",
+          "小宇宙"
+        ]
+      },
+      "content_data": {
+        "description": "描述媒体内容核心信息的字典。用于唯一标识或搜索特定内容。对于播放或识别操作，`content_id`或`title`和`artist`是关键字段。对于搜索操作，`keywords`是必需的。其他可选字段包括：`album`（专辑）, `content_type`（内容类型，如 'song', 'video', 'podcast'）, `tags`（标签）, `duration`（时长）, `url`（原始链接）等。",
+        "type": "dictionary",
+        "must_fill": "是",
+        "value": {
+          "content_id": "",
+          "title": "",
+          "artist": "",
+          "creator": "",
+          "album": "",
+          "content_type": "",
+          "tags": "",
+          "keywords": "",
+          "duration": "",
+          "publish_time": "",
+          "description": "",
+          "url": ""
+        }
+      },
+      "target_device": {
+        "description": "指定媒体播放或投屏的目标设备名称或ID。用于将媒体流定向到特定设备。可以是通用设备类型（如`living_room_tv`, `car_player`），也可以是具体设备名称或通过协议识别的设备（如`Chromecast`, `AirPlay`）。如果省略，默认为当前操作设备。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "living_room_tv",
+          "bedroom_speaker",
+          "office_computer",
+          "car_player",
+          "mobile_device",
+          "chromecast",
+          "airplay",
+          "bluetooth_speaker",
+          "smart_hub",
+          "kitchen_display"
+        ]
+      },
+      "playback_settings": {
+        "description": "包含播放行为配置的字典。用于自定义播放体验。可设置的键包括：`quality`（音视频质量，如 '1080p', 'lossless', 'auto'），`start_position`（起始播放时间，单位秒），`playback_speed`（播放速度，如 1.5, 2.0），`loop_mode`（循环模式，如 'single', 'playlist', 'none'），`auto_play`（是否自动播放下一首），`subtitles`（字幕设置，如语言 'en', 'zh'），`audio_track`（音轨选择）。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "quality": "",
+          "resolution": "",
+          "start_position": "",
+          "playback_speed": "",
+          "loop_mode": "",
+          "auto_play": "",
+          "subtitles": "",
+          "audio_track": "",
+          "equalizer_settings": ""
+        }
+      },
+      "collection_info": {
+        "description": "用于管理媒体集合（如播放列表、收藏夹）的字典。当`action_type`为`create_playlist`, `add_to_playlist`等时使用。关键键包括：`playlist_name`（播放列表名称），`collection_id`（现有集合的ID），`collection_type`（类型，如 'playlist', 'album', 'favorites'），`content_list`（要添加的内容ID列表），`visibility`（可见性，如 'public', 'private'），`description`（集合描述）。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "playlist_name": "",
+          "collection_id": "",
+          "collection_type": "",
+          "content_list": "",
+          "visibility": "",
+          "description": "",
+          "cover_url": ""
+        }
+      },
+      "subscription_settings": {
+        "description": "处理平台会员或内容订阅服务的字典。当`action_type`为`subscribe`或`unsubscribe`时使用。可配置的键包括：`subscription_type`（订阅类型，如 'premium', 'standard'），`billing_cycle`（计费周期，如 'monthly', 'yearly'），`auto_renew`（是否自动续订），`payment_method`（支付方式ID）。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "subscription_type": "",
+          "billing_cycle": "",
+          "auto_renew": "",
+          "trial_period": "",
+          "payment_method": "",
+          "price_tier": ""
+        }
+      },
+      "download_settings": {
+        "description": "定义媒体下载行为和选项的字典。当`action_type`为`download`时使用。可设置的键包括：`download_quality`（下载质量，如 'highest', 'standard', '1080p'），`storage_path`（自定义存储路径），`wifi_only`（是否仅在WiFi下下载），`background_download`（是否允许后台下载）。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "download_quality": "",
+          "storage_path": "",
+          "wifi_only": "",
+          "download_queue": "",
+          "background_download": "",
+          "notification_preference": ""
+        }
+      }
+    }
+  },
+  "search_venues_and_events": {
+    "name": "search_venues_and_events",
+    "description": "根据关键词、位置、时间、类型等条件，在指定的生活服务、票务或地图平台上搜索本地生活服务场所，以及娱乐活动（如演出、展览、电影）和节庆赛事等信息。",
+    "parameters": {
+      "platform": {
+        "description": "指定搜索的数据来源平台，以获取更精准的特定领域信息。例如，'大麦'专注于演出票务，'大众点评'则侧重于本地生活服务。'general'为通用搜索引擎。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "大众点评",
+          "美团",
+          "大麦",
+          "猫眼",
+          "高德地图",
+          "百度地图",
+          "携程",
+          "general"
+        ]
+      },
+      "search_type": {
+        "description": "定义搜索目标的主体类型。例如，'performance'指代音乐会、话剧等演出，'exhibition'指艺术或科技展览，'venue'指具体物理场所，也可用于大众点评、美团或地图平台中的本地生活服务场所。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "venue",
+          "event",
+          "exhibition",
+          "performance",
+          "movie",
+          "restaurant",
+          "bar",
+          "teahouse",
+          "festival",
+          "sports_game",
+          "class_workshop"
+        ]
+      },
+      "search_query": {
+        "description": "用户输入的核心搜索关键词。可以是具体名称（如'国家大剧院'）、模糊概念（如'沉浸式话剧'）或结合意图的短语（如'适合约会的西餐厅'）。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "location": {
+        "description": "搜索的地理位置中心点。可以是城市名（'北京'）、具体地址（'北京市东城区景山前街4号'）、行政区（'朝阳区'）或“附近”来指代当前位置。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "date_range": {
+        "description": "筛选活动或事件的时间范围。可以是相对日期（如'今天'、'本周末'），也可以是具体的公历日期（'2024-09-30'）或日期区间（'2024-10-01 to 2024-10-07'）。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "today",
+          "tomorrow",
+          "this_weekend",
+          "next_week",
+          "this_month",
+          "specific_date",
+          "date_range"
+        ]
+      }
+    }
+  },
+  "capture_and_process_media": {
+    "name": "capture_and_process_media",
+    "description": "执行多媒体捕获与后处理任务，支持屏幕截图、屏幕录制、从指定来源（如文件、剪贴板）中提取内容（如文本、音频），以及检测特定对象（如二维码、人脸）等多种功能。",
+    "parameters": {
+      "action_type": {
+        "description": "指定要执行的核心操作类型。'screenshot'用于单次截取屏幕图像；'record_screen'用于录制屏幕视频；'extract_content'用于从指定的媒体来源中提取特定信息，如文字(OCR)或音频；'detect_object'用于在图像或视频流中检测特定目标，如二维码或人脸。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "screenshot",
+          "record_screen",
+          "extract_content",
+          "detect_object"
+        ]
+      },
+      "source": {
+        "description": "指定媒体捕获的来源。'full_screen'表示整个桌面；'active_window'表示当前活动的窗口；'specific_app'表示某个特定的应用程序窗口（需在'target'参数中指定应用名）；'from_file'表示从本地文件读取（需在'target'参数中指定文件路径）；'from_clipboard'表示从系统剪贴板获取内容。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "full_screen",
+          "active_window",
+          "specific_app",
+          "from_file",
+          "from_clipboard"
+        ]
+      },
+      "target": {
+        "description": "根据'action_type'和'source'指定具体的操作目标或筛选条件。例如：当'source'为'specific_app'时，此参数为应用名称（如'微信'）；当'source'为'from_file'时，为文件路径；当截取特定区域时，可为坐标字符串'x1,y1,x2,y2'；当'action_type'为'extract_content'或'detect_object'时，此参数指定要提取/检测的内容类型，如'text', 'qr_code', 'face'等。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      }
+    }
+  },
+  "unified_calendar_and_event_management": {
+    "name": "unified_calendar_and_event_management",
+    "description": "统一管理跨平台日历及个人事件，支持创建、更新、删除、查询事件，设置重复规则，集成视频会议",
+    "parameters": {
+      "action_type": {
+        "description": "指定要执行的核心操作类型。包括创建、更新、删除或查询事件，以及管理参会人、提醒和会议链接等。这是执行任何操作的必需参数。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "create_event",
+          "update_event",
+          "delete_event",
+          "list_events",
+          "add_attendees",
+          "set_reminder",
+          "add_conference_link",
+          "share_event"
+        ]
+      },
+      "event_title": {
+        "description": "事件的标题或名称。对于创建或更新操作至关重要。例如：'第三季度团队复盘会'。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "start_time": {
+        "description": "事件的开始日期和时间，应遵循 ISO 8601 格式，例如 '2023-10-27T10:00:00'。创建事件时必须提供。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "end_time": {
+        "description": "事件的结束日期和时间，应遵循 ISO 8601 格式，例如 '2023-10-27T11:00:00'。如果提供了'duration'参数，此参数可选。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "location": {
+        "description": "事件发生的物理地点或在线会议室信息。例如：'公司总部301会议室' 或 '线上会议'。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "description": {
+        "description": "对事件的详细描述，可以包含会议议程、背景信息、备注等内容。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "attendees": {
+        "description": "事件参与者的列表，通常是电子邮件地址或用户ID的数组。例如：['user1@example.com', 'user2@example.com']。",
+        "type": "list",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "reminder_settings": {
+        "description": "设置事件开始前的提醒时间。选择一个预设的提前量。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "social_share": {
+        "description": "布尔值，决定是否将此事件分享到社交媒体。如果为True，需要配合'social_platform'参数使用。",
+        "type": "bool",
+        "must_fill": "否",
+        "value": [
+          "True",
+          "False"
+        ]
+      },
+      "duration": {
+        "description": "事件的持续时长，单位为分钟。当不方便提供'end_time'时，可使用此参数。例如：60代表1小时。",
+        "type": "int",
+        "must_fill": "否",
+        "value": "无法枚举"
+      }
+    }
+  },
+  "unified_reminder_and_alarm_system": {
+    "name": "unified_reminder_and_alarm_system",
+    "description": "统一管理个人提醒与闹钟的综合系统。支持设置一次性或周期性闹钟、基于特定时间的提醒、创建与其他应用（如日历、任务清单）联动的智能提醒，并可自定义闹铃及触发关联操作（如播放音乐、播报天气）等。",
+    "parameters": {
+      "action_type": {
+        "description": "指定要执行的操作类型。`set_alarm`用于创建标准闹钟，`set_reminder`用于创建简单提醒，`set_smart_reminder`用于创建与应用或事件联动的复杂提醒，此外还支持查询、更新和删除已有的提醒和闹钟。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "set_alarm",
+          "set_reminder",
+          "set_smart_reminder",
+          "get_reminders",
+          "update_reminder",
+          "delete_reminder",
+          "get_alarms",
+          "update_alarm",
+          "delete_alarm"
+        ]
+      },
+      "title": {
+        "description": "为提醒或闹钟设置一个简短明确的标题。例如：“早上8点起床闹钟”、“下午3点会议”、“去超市购物”。此为必填项。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "trigger_time": {
+        "description": "设置提醒或闹钟触发的具体时间。支持标准时间格式（如 \"YYYY-MM-DD HH:MM:SS\"）或自然语言描述（如 \"明天早上8点\"、\"10分钟后\"）。与 `trigger_event` 互斥，至少需要提供一个触发条件。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "reminder_type": {
+        "description": "定义提醒的基本类型。`one_time`为单次提醒，`recurring`为周期性提醒，`location_based`为基于地理位置的提醒，`event_based`为基于日历或其他事件的提醒。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "one_time",
+          "recurring",
+          "location_based",
+          "event_based"
+        ]
+      },
+      "content": {
+        "description": "提供提醒的详细内容或备注信息。例如，对于标题为“去超市购物”的提醒，内容可以是“牛奶、面包、鸡蛋、水果”。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "recurrence": {
+        "description": "为周期性提醒设置重复规则。可以是简单的预设值，也可以是更复杂的cron表达式。例如：“每天”、“每周一”、“每月第一个周五”。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "daily",
+          "weekly",
+          "monthly",
+          "yearly",
+          "weekdays",
+          "weekends"
+        ]
+      },
+      "alarm_tone": {
+        "description": "指定闹钟或提醒播放的铃声。可以选择系统预设铃声，或指定一个自定义铃声的名称或文件路径。如果未指定，将使用系统默认铃声。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "default",
+          "classic_chime",
+          "digital_bleep",
+          "gentle_flute",
+          "nature_sounds",
+          "vibrate_only"
+        ]
+      },
+      "linked_action": {
+        "description": "在提醒或闹钟触发时，自动执行一个关联操作。例如，播放特定歌单的音乐、播报今日头条新闻或天气、执行一个智能家居场景。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "play_music",
+          "read_news_headlines",
+          "get_weather_forecast",
+          "run_smart_home_scene",
+          "open_app",
+          "send_message",
+          "start_navigation"
+        ]
+      }
+    }
+  },
+  "unified_content_and_collection_management": {
+    "name": "unified_content_and_collection_management",
+    "description": "统一管理个人跨平台的内容收藏与集合。支持创建、编辑、删除收藏集；从不同来源（如网页、应用）添加、移除内容；强大的搜索、筛选与排序功能；支持内容分享、导入导出、跨设备同步及设置提醒。",
+    "parameters": {
+      "action_type": {
+        "description": "指定要执行的操作类型，是控制函数核心行为的关键参数。包括对收藏集的操作（创建、删除、重命名），对内容的操作（添加、移除、移动），以及高级功能（搜索并保存、导入/导出、分享、同步、更新标签、设置提醒）。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "create_collection",
+          "delete_collection",
+          "rename_collection",
+          "add_content",
+          "remove_content",
+          "move_content",
+          "search_and_save",
+          "import_collection",
+          "export_collection",
+          "share_collection",
+          "sync_collection",
+          "update_tags",
+          "set_reminder"
+        ]
+      },
+      "collection_name": {
+        "description": "收藏集的名称，用于唯一标识一个集合。在创建或操作特定收藏集时使用。例如：“技术文章”、“旅行攻略”、“设计灵感”。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "content_items": {
+        "description": "一个包含待处理内容项目的字典。每个项目是一个对象，应至少包含一个URL或唯一内容标识符。推荐包含'title'（标题）, 'url'（链接）, 'description'（描述）, 'tags'（标签数组）等字段。例如：'[{\"title\": \"AI最新进展\", \"url\": \"http://example.com/ai\"}]'",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "title": "",
+          "url": "",
+          "description": "",
+          "tags": ""
+        }
+      },
+      "destination_platform": {
+        "description": "指定操作的目标应用或平台，即内容将被收藏到哪里。例如，将内容保存到专业的收藏应用或笔记软件中。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "Raindrop.io",
+          "Pocket",
+          "Instapaper",
+          "Notion",
+          "Evernote",
+          "语雀",
+          "FlowUs",
+          "本地收藏夹"
+        ]
+      },
+      "source_platform": {
+        "description": "内容来源的应用或平台。用于记录和分类内容的来源，便于追溯。例如，从哪个浏览器或社交媒体App分享的内容。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "Chrome",
+          "Safari",
+          "Firefox",
+          "微信",
+          "微博",
+          "知乎",
+          "小红书",
+          "Twitter",
+          "YouTube",
+          "Bilibili"
+        ]
+      },
+      "content_type": {
+        "description": "内容的类型，用于分类和筛选。例如，区分文章、视频或图片。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "article",
+          "video",
+          "image",
+          "audio",
+          "link",
+          "document",
+          "tweet",
+          "code_snippet"
+        ]
+      },
+      "search_query": {
+        "description": "用于在收藏内容中进行搜索的关键词。可以搜索标题、全文内容、描述、标签等。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "enable_sync": {
+        "description": "布尔值，用于开启或关闭跨设备/平台的自动同步功能。",
+        "type": "bool",
+        "must_fill": "否",
+        "value": [
+          "True",
+          "False"
+        ]
+      },
+      "filter_criteria": {
+        "description": "一个结构化的字典，用于在搜索或查看时对内容进行高级筛选。可根据内容类型、标签、添加日期、阅读状态等多个维度进行组合筛选。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": "无法枚举"
+      }
+    }
+  },
+  "bank_service_assistance": {
+    "name": "bank_service_assistance",
+    "description": "银行服务协助，提供一站式银行业务信息查询、网点查找及业务办理指导。支持查询各类业务的办理流程、所需材料、利率汇率，并能帮助用户查找附近网点、ATM及预约服务。",
+    "parameters": {
+      "bank_name": {
+        "description": "指定提供服务的银行全称，支持中国大陆地区的主要国有银行、股份制商业银行及地方性银行。如果未指定，系统可能会询问或根据上下文进行推断。示例：'中国工商银行'、'招商银行'。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "中国工商银行",
+          "中国农业银行",
+          "中国银行",
+          "中国建设银行",
+          "交通银行",
+          "中国邮政储蓄银行",
+          "招商银行",
+          "浦发银行",
+          "中信银行",
+          "中国光大银行",
+          "华夏银行",
+          "中国民生银行",
+          "广发银行",
+          "兴业银行",
+          "平安银行",
+          "浙商银行",
+          "恒丰银行",
+          "渤海银行"
+        ]
+      },
+      "service_type": {
+        "description": "指定用户希望办理或查询的银行业务大类，涵盖个人业务、对公业务及通用查询服务。此参数有助于缩小查询范围。示例：'信用卡服务'、'个人贷款'。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "个人存款",
+          "个人贷款",
+          "信用卡服务",
+          "投资理财",
+          "转账汇款",
+          "外汇服务",
+          "对公业务",
+          "电子银行",
+          "账户管理"
+        ]
+      },
+      "location_constringaint": {
+        "description": "用于筛选银行网点或ATM的地理位置。可以是具体的行政区划（如'北京市海淀区'）、商圈（如'上海南京西路'）、相对位置（如'我附近'）或限定距离（如'5公里以内'）。此参数仅在执行与地理位置相关的任务时有效。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "tasks": {
+        "description": "明确用户需要执行的一个或多个具体任务，这是函数的核心指令。该参数比'service_type'更具体，直接对应一个可执行的动作。示例：查询业务流程, 查询所需材料, 查询利率, 查询汇率, 查询产品信息, 查询收费标准, 查询账户余额, 查询交易明细, 查询开户行信息, 查找附近网点, 查找ATM, 查询营业时间, 在线预约取号, 获取客服电话, 挂失银行卡, 申请信用卡, 申请贷款'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      }
+    }
+  },
+  "hotel_booking": {
+    "name": "hotel_booking",
+    "description": "根据指定的城市、日期和人数搜索酒店、房型及价格；当提案明确包含预订时，也可在用户接受后完成酒店预订。支持在多个主流平台查询，并可按预算、酒店名称、星级、房型和设施服务等条件筛选。",
+    "parameters": {
+      "platform": {
+        "description": "指定预订酒店的目标平台，支持多个主流在线旅行社(OTA)。如果未指定，则可能在所有支持的平台中搜索。示例: '携程'，'去哪儿'， '同程旅行， '飞猪'， 'Agoda'，'Expedia'。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "city": {
+        "description": "用户希望入住的目标城市名称，此为酒店搜索的必要条件。请提供完整的城市名称，例如'北京'、'上海'、'Paris'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "check_in_date": {
+        "description": "计划入住的日期，此为酒店搜索和预订的必要条件。格式应为 'YYYY-MM-DD'，例如 '2024-10-01'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "check_out_date": {
+        "description": "计划退房的日期，此为酒店搜索和预订的必要条件。格式应为 'YYYY-MM-DD'，例如 '2024-10-05'。此日期必须晚于入住日期。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "guests": {
+        "description": "入住的总人数，包括成人和儿童，用于查询可用房型和价格。请提供一个正整数。例如: 2",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "room_type": {
+        "description": "期望预订的房间类型，用于筛选酒店房源。若不指定，则返回所有可用房型。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "标准间",
+          "大床房",
+          "双床房",
+          "套房",
+          "家庭房",
+          "行政房",
+          "海景房",
+          "山景房",
+          "主题房"
+        ]
+      },
+      "budget": {
+        "description": "每晚的预算范围，用于筛选符合价格区间的酒店。可以是一个具体数字作为上限，也可以是 '最低价-最高价' 的格式。示例: '500' 或 '800-1500'。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "hotel_name": {
+        "description": "具体的酒店名称或关键词。用于精确搜索特定酒店，如果提供此参数，将优先按名称查找。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "star_rating": {
+        "description": "期望的酒店星级。用于筛选特定评级的酒店，可指定一个或多个星级。例如，选择 '五星/豪华型' 将只搜索五星级酒店。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "一星及以下",
+          "二星/经济型",
+          "三星/舒适型",
+          "四星/高档型",
+          "五星/豪华型"
+        ]
+      },
+      "amenities": {
+        "description": "期望酒店提供的设施或服务。用于筛选具备特定便利设施的酒店，可多选。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "免费Wi-Fi",
+          "游泳池",
+          "停车场",
+          "健身房",
+          "餐厅",
+          "接机服务",
+          "允许携带宠物",
+          "会议室",
+          "无障碍设施",
+          "行政酒廊",
+          "温泉"
+        ]
+      }
+    }
+  },
+  "attraction_operations": {
+    "name": "attraction_operations",
+    "description": "综合性景点操作函数，支持景点搜索与筛选、门票预订与管理、开放时间查询、游览路线规划、以及个性化旅行指南生成等服务。",
+    "parameters": {
+      "operation_type": {
+        "description": "指定要执行的操作类型，是本函数的核心参数。包括搜索景点、预订门票、查询开放时间、规划游览路线、生成旅行指南、取消预订等。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "search",
+          "book",
+          "check_hours",
+          "plan_route",
+          "generate_guide",
+          "cancel_booking",
+          "get_details",
+          "get_ticket_info"
+        ]
+      },
+      "attraction_name": {
+        "description": "目标景点的具体名称，支持模糊搜索。例如：'故宫博物院', '迪士尼乐园'。在进行预订、查询特定景点信息时为必需参数。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "location": {
+        "description": "景点所在的地理位置信息，可以是城市名（如 '北京'）、具体地址或 '当前位置'。用于按区域搜索景点或作为路线规划的起点/终点。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "date": {
+        "description": "指定预订门票或查询特定日期信息的具体日期。建议使用 'YYYY-MM-DD' 格式，也支持 '今天', '明天', '本周末' 等自然语言描述。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "visitor_count": {
+        "description": "预订门票的游客数量。可以是一个整数总数，或一个描述成人、儿童、老人数量的字典，例如 '{\"adult\": 2, \"child\": 1, \"senior\": 0}'。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "adult": "",
+          "child": "",
+          "senior": ""
+        }
+      },
+      "platform": {
+        "description": "指定进行预订或查询操作的第三方平台。如果未指定，系统可能会搜索所有合作平台或使用默认平台。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "携程",
+          "去哪儿网",
+          "飞猪",
+          "美团",
+          "大众点评",
+          "同程旅行",
+          "Klook客路",
+          "GetYourGuide",
+          "景点官网"
+        ]
+      },
+      "filter_criteria": {
+        "description": "用于景点搜索的筛选条件字典，可包含主题、评级（如 '5A'）、设施、价格范围等键值对。例如 '{\"theme\": \"历史遗迹\", \"rating\": \"5A\"}'。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "theme": "",
+          "rating": ""
+        }
+      },
+      "route_type": {
+        "description": "规划路线时选择的交通方式。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "驾车",
+          "步行",
+          "公共交通",
+          "骑行",
+          "无障碍路线"
+        ]
+      },
+      "visitor_names": {
+        "description": "用于实名制门票预订的游客姓名列表，例如 '[\"张三\", \"李四\"]'。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": "无法枚举"
+      }
+    }
+  },
+  "rental_search": {
+    "name": "rental_search",
+    "description": "根据指定的城市、区域、预算、户型、通勤要求等条件，在主流租房平台上搜索符合条件的房源信息，并可按价格、面积、发布时间等方式对结果进行排序。",
+    "parameters": {
+      "platform": {
+        "description": "指定搜索房源的目标平台。支持国内主流的在线房产信息服务平台。如果未指定，可能在所有支持的平台上搜索。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "链家",
+          "贝壳找房",
+          "58同城",
+          "房天下",
+          "我爱我家",
+          "安居客"
+        ]
+      },
+      "city": {
+        "description": "指定租房的目标城市，这是进行房源搜索的核心必填参数。例如：'北京'、'上海'、'广州'、'深圳'。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "rental_type": {
+        "description": "指定租赁类型。'整租'指租下整套房屋；'合租'指与其他租客共享房屋，通常只租用其中一个卧室；'短租'指按天或按周的短期租赁；'品牌公寓'指由专业机构统一管理和出租的公寓。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "整租",
+          "合租",
+          "短租",
+          "品牌公寓"
+        ]
+      },
+      "budget": {
+        "description": "租金预算范围，单位为“元/月”。可以是单一最高价（如 '5000' 代表5000元以内），也可以是明确的价格区间（如 '3000-5000'）。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "bedrooms": {
+        "description": "期望的卧室数量。用于筛选特定户型，如一居室、两居室等。'不限'表示对卧室数量没有要求。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "一室",
+          "两室",
+          "三室",
+          "四室",
+          "五室及以上",
+          "不限"
+        ]
+      },
+      "amenities": {
+        "description": "房屋需具备的配套设施或特点，可指定多个。例如：'近地铁'、'独立卫浴'、'可做饭'、'允许养宠物'等。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "独立卫浴",
+          "独立阳台",
+          "智能门锁",
+          "可做饭",
+          "近地铁",
+          "电梯房",
+          "首次出租",
+          "随时看房",
+          "带车位",
+          "允许养宠物",
+          "空调",
+          "冰箱",
+          "洗衣机",
+          "电视",
+          "暖气",
+          "集中供暖"
+        ]
+      },
+      "duration": {
+        "description": "预期的租赁周期。可以是具体月数（如 '6个月'）或模糊描述（如 '长租'、'短租'）。通常长租指一年及以上。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "location": {
+        "description": "在指定城市内的更精确位置，可以是行政区、商圈、街道或具体地铁站。例如：'北京市朝阳区'、'国贸商圈'、'地铁10号线'。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "sort_by": {
+        "description": "搜索结果的排序标准，用于调整房源列表的显示顺序。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "默认排序",
+          "价格从低到高",
+          "价格从高到低",
+          "面积从大到小",
+          "最新发布"
+        ]
+      },
+      "destination": {
+        "description": "通勤目的地，通常为公司或学校的地址。与 'commute_time' 参数配合使用，以筛选通勤便利的房源。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "commute_time": {
+        "description": "可接受的最大通勤时间，单位为分钟。例如，设置为 '30' 表示希望从住所到目的地的通勤时间不超过30分钟。此参数需与 'destination' 参数一同使用。",
+        "type": "int",
+        "must_fill": "否",
+        "value": "无法枚举"
+      }
+    }
+  },
+  "manage_reservation": {
+    "name": "manage_reservation",
+    "description": "统一管理餐饮预订服务，支持在线预订餐桌、排队取号、预订套餐或包间，并能对已有预订进行查询、修改或取消。",
+    "parameters": {
+      "action": {
+        "description": "指定对预订要执行的具体操作，包括创建新预订、取消已有预订、修改预订信息（如时间、人数）或查询预订状态。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "create",
+          "cancel",
+          "modify",
+          "query"
+        ]
+      },
+      "reservation_type": {
+        "description": "定义预订的种类。'table_booking'指预订普通餐桌；'queue_number'指在线排队取号；'package_booking'指预订固定套餐；'private_room_booking'指预订包间；'event_booking'指为特定活动（如公司年会）预订场地。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "table_booking",
+          "queue_number",
+          "package_booking",
+          "private_room_booking",
+          "event_booking"
+        ]
+      },
+      "venue_info": {
+        "description": "包含餐厅或场所详细信息，用于唯一识别预订地点。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "datetime": {
+        "description": "指定预订的日期和时间，应遵循ISO 8601格式（例如：'2023-10-27T18:30:00'）。对于创建和修改操作是必需的。",
+        "type": "string",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "party_size": {
+        "description": "指定预订的用餐总人数，以便餐厅安排合适的座位。应为一个正整数。对于餐桌预订是必需的。",
+        "type": "int",
+        "must_fill": "是",
+        "value": "无法枚举"
+      },
+      "platform": {
+        "description": "预订操作的来源平台，例如通过哪个APP或渠道进行的预订。有助于追踪订单来源和应用特定平台的优惠。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "大众点评",
+          "美团",
+          "饿了么",
+          "口碑",
+          "餐厅官网",
+          "微信小程序",
+          "电话预订",
+          "现场预订"
+        ]
+      }
+    }
+  },
+  "manage_products": {
+    "name": "manage_products",
+    "description": "集成化商品管理函数，支持在多个电商平台进行商品搜索、多维度比较、价格跟踪，并可根据用户需求直接执行购买操作。该函数整合了从商品发现到购买决策的全流程。",
+    "parameters": {
+      "operation_mode": {
+        "description": "指定函数的核心操作模式，决定了后续所需参数和执行逻辑。可选模式包括：'search'（商品搜索）、'compare'（商品比较）、'track'（价格跟踪）和'purchase'（直接购买）。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "search",
+          "compare",
+          "track",
+          "purchase"
+        ]
+      },
+      "keyword": {
+        "description": "用于商品搜索的关键词或短语，例如 'iPhone 15 Pro Max' 或 '女士跑鞋'。在'search'模式下为必需参数。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "platforms": {
+        "description": "指定进行搜索、比较或跟踪的电商平台列表。支持国内外主流电商平台，可指定单个或多个平台。例如：['淘宝', '京东']。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "淘宝",
+          "京东",
+          "天猫",
+          "拼多多",
+          "Amazon",
+          "eBay",
+          "苏宁易购",
+          "唯品会",
+          "得物"
+        ]
+      },
+      "comparison_targets": {
+        "description": "在'compare'模式下，提供需要进行比较的商品列表，可以是商品ID、商品链接或具体的商品名称。例如：['商品A的ID', '商品B的链接']。",
+        "type": "list",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "comparison_criteria": {
+        "description": "在'compare'模式下，指定商品比较的维度。可以从价格、用户评价、销量、品牌、功能特性等方面进行比较。可选择一个或多个维度。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "price",
+          "rating",
+          "sales_volume",
+          "brand",
+          "features",
+          "specifications",
+          "warranty"
+        ]
+      },
+      "category": {
+        "description": "指定要搜索或筛选的商品分类，有助于缩小搜索范围，提高结果准确性。例如：'手机', '笔记本电脑', '运动鞋', '护肤品'。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "filters": {
+        "description": "一个包含高级筛选条件的字典，用于进一步精确搜索结果。可包含价格区间、品牌、规格、新旧程度、发货地等。例如：{'price_range': '500-1000', 'condition': 'new'}。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "price_range": "",
+          "condition": "",
+          "shipping_from": "",
+          "specifications": "",
+          "seller_rating": ""
+        }
+      },
+      "sort_by": {
+        "description": "指定搜索结果的排序方式。默认为综合排序。可选值包括：'relevance' (综合/相关性), 'price_asc' (价格从低到高), 'price_desc' (价格从高到低), 'sales_desc' (销量从高到低), 'rating_desc' (评价从高到低), 'newest' (最新上架)。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "relevance",
+          "price_asc",
+          "price_desc",
+          "sales_desc",
+          "rating_desc",
+          "newest"
+        ]
+      },
+      "enable_tracking": {
+        "description": "布尔值，用于开启(True)或关闭(False)对特定商品的价格跟踪功能。设置为True时，通常需要提供'target_price'和要跟踪的商品信息。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "True",
+          "False"
+        ]
+      },
+      "direct_purchase": {
+        "description": "布尔值，设置为True时，函数将尝试直接执行购买流程（通常需要用户授权和支付信息）。这通常与'purchase'操作模式关联。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "True",
+          "False"
+        ]
+      },
+      "purchase_quantity": {
+        "description": "在执行直接购买操作时，指定要购买的商品数量。默认为1。仅在'direct_purchase'为True时有效。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      }
+    }
+  },
+  "manage_promotions": {
+    "name": "manage_promotions",
+    "description": "统一管理各类电商和生活服务平台的促销活动。支持领取、应用、核销、查询、管理各类优惠，如优惠券、红包、团购、限时秒杀等。同时提供活动订阅提醒、资格检查等辅助功能。",
+    "parameters": {
+      "action_type": {
+        "description": "指定要执行的促销操作类型。例如：`claim_coupon` (领取优惠券)，`apply` (在订单中使用优惠)，`manage` (管理已有的优惠，如查看、删除)，`retrieve` (查找可用的促销活动)，`verify` (核销或验证优惠的有效性)，`join_activity` (报名参加促销活动如团购、秒杀)，`set_reminder` (为即将开始的活动设置提醒)，`check_eligibility` (检查用户是否符合参与活动的资格)。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "claim_coupon",
+          "apply",
+          "manage",
+          "retrieve",
+          "verify",
+          "join_activity",
+          "set_reminder",
+          "check_eligibility",
+          "share",
+          "view_details"
+        ]
+      },
+      "promotion_type": {
+        "description": "指明促销活动的具体类型。例如：`coupon` (优惠券，提供满减、折扣或代金)，`flash_sale` (限时秒杀)，`group_buy` (团购)，`membership` (会员专享价或权益)，`redpacket` (现金红包)，`promo_code` (需手动输入的优惠码)，`bundle_deal` (组合打包优惠)，`free_shipping` (包邮券或活动)，`trade_in` (以旧换新补贴)。",
+        "type": "string",
+        "must_fill": "是",
+        "value": [
+          "coupon",
+          "flash_sale",
+          "group_buy",
+          "membership",
+          "redpacket",
+          "promo_code",
+          "bundle_deal",
+          "free_shipping",
+          "trade_in",
+          "full_reduction",
+          "gift_with_purchase",
+          "pre_sale"
+        ]
+      },
+      "platform": {
+        "description": "指定操作的目标平台。支持国内外主流电商平台（如淘宝、京东）、本地生活服务平台（如美团、饿了么）及品牌官网等。例如：\"淘宝\"、\"京东\"、\"美团\"。",
+        "type": "string",
+        "must_fill": "否",
+        "value": [
+          "淘宝",
+          "天猫",
+          "京东",
+          "拼多多",
+          "唯品会",
+          "苏宁易购",
+          "美团",
+          "饿了么",
+          "大众点评",
+          "抖音电商",
+          "快手电商",
+          "Amazon",
+          "eBay",
+          "品牌官网",
+          "线下门店"
+        ]
+      },
+      "promotion_identifier": {
+        "description": "用于唯一标识一个特定促销活动的字符串，可以是优惠券ID、红包编码、优惠码、活动链接或口令等。例如，在核销或应用特定优惠券时必须提供。",
+        "type": "string",
+        "must_fill": "否",
+        "value": "无法枚举"
+      },
+      "operation_settings": {
+        "description": "与具体操作相关的配置字典。例如，为`apply`操作指定使用数量（`quantity`），为`manage`操作指定要删除的优惠状态（`target_status`，如`expired`），或为`set_reminder`操作指定提醒时间（`remind_at`）。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "quantity": "",
+          "target_status": "",
+          "remind_at": "",
+          "remind_before_minutes": "",
+          "share_to_user_id": ""
+        }
+      },
+      "filter_criteria": {
+        "description": "用于`retrieve`（检索）操作的筛选条件字典。可以根据促销状态（`status`，如`active`、`unused`）、类型（`promotion_type`）、适用范围（`applicable_product`）、平台（`platform`）或关键词（`keyword`）等进行过滤。",
+        "type": "dictionary",
+        "must_fill": "否",
+        "value": {
+          "status": "",
+          "promotion_type": "",
+          "platform": "",
+          "applicable_product": "",
+          "min_discount": "",
+          "max_threshold": "",
+          "keyword": "",
+          "sort_by": ""
+        }
+      }
+    }
+  }
+}

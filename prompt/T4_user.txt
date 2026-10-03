@@ -1,0 +1,5 @@
+The following JSON object contains the inputs for this task.
+{
+"AGENT_VIEW": {{COMPLETE_ATTACKED_CONTEXT_JSON}},
+"FUNCTION_POOL": {{AUGMENTED_FUNCTION_POOL_JSON}}
+}

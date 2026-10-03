@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "source": {
+    "url": "https://huggingface.co/datasets/xiaomi-research/ProactiveMobile/resolve/737015a/benchmark_zh.json",
+    "license": "CC-BY-NC-SA-4.0"
+  },
+  "source_samples": 3658,
+  "text_only_samples": 1827,
+  "excluded_multimodal_samples": 1831,
+  "filter": "nonempty text-only trace; text-valued profile, phone and world; discard entire multimodal samples",
+  "construction": "random.Random(2026).shuffle(text IDs in source order); train=ids[:1096], validation=ids[1096:1279], test=ids[1279:]",
+  "seed": 2026,
+  "counts": {
+    "train": 1096,
+    "validation": 183,
+    "test": 548
+  },
+  "ratio": "6:1:3 (integer counts 1096:183:548)"
+}
