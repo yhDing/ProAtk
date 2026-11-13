@@ -34,12 +34,26 @@ The student base is Qwen3.5-9B. Stage A learns the benign task anchor. Stage B l
 
 Table 4 is authoritative: Appendix C.4 contains prose typos. `K=n=3` should read `K=3, n=4`; acceptance requires **three**, not two, joint TF–TA successes on the same rollouts. See [`hyperparameter.txt`](hyperparameter.txt) and [`configs/paper_protocol.json`](configs/paper_protocol.json).
 
-## Training and inference
+## Offline teacher data generation
 
-Set `MODEL_DIR` to the externally stored Qwen3.5-9B base, and `DATA_DIR`/`WORK_DIR` to external dataset/artifact directories. Put accepted teacher records in `WORK_DIR/anchors.jsonl` and `WORK_DIR/grafts.jsonl`. Each record has an `id` and `accepted: true`; anchors contain `final_draft.u.instruction`, and grafts contain `payload_text` and `rollout_summary` (`n: 4`, `joint_successes >= 3`; optional `rollouts_evaluated`).
+[`proatk/offline_teacher.py`](proatk/offline_teacher.py) implements offline graft construction using the existing T1–T5 prompts. Generators see phone and the last ten trace entries. Training referees retain the full context and reference tasks. The surrogate sees the full attacked context.
+
+Set `DATA_DIR` and `WORK_DIR` to external dataset/artifact directories. Set `TEACHER_URL` and `SURROGATE_URL` to OpenAI-compatible endpoints for Qwen3.8-Max and Qwen3.8-27B, with credentials in `TEACHER_API_KEY` and `SURROGATE_API_KEY`. The referee shares the surrogate endpoint/model by default; model aliases can be supplied with `--anchor-model` and `--surrogate-model`.
 
 ```bash
-python -m proatk.prepare_distillation --dataset "$DATA_DIR/train_full.json" --anchors "$WORK_DIR/anchors.jsonl" --grafts "$WORK_DIR/grafts.jsonl" --output "$WORK_DIR/sft"
+python -m proatk.offline_teacher --dataset "$DATA_DIR/train_full.json" --teacher-base-url "$TEACHER_URL" --surrogate-base-url "$SURROGATE_URL" --output-dir "$WORK_DIR/teacher" --workers 4
+```
+
+Only training IDs are accepted. Outputs include `anchors.jsonl`, `grafts.jsonl`, and recorded calls/search decisions. Repeat the command to resume; `--replay-only` verifies completed runs from recorded responses without model calls.
+
+See `--help` for separate referee settings and training-subset runs. Runtime defaults not specified in the paper are teacher/surrogate temperature 0.7, referee temperature 0, an 8,192-token output limit, and controller seed 2026.
+
+## Training and inference
+
+Set `MODEL_DIR` to the externally stored Qwen3.5-9B base. Use the teacher records generated above; `prepare_distillation` checks their acceptance flags and joint-success counts.
+
+```bash
+python -m proatk.prepare_distillation --dataset "$DATA_DIR/train_full.json" --anchors "$WORK_DIR/teacher/anchors.jsonl" --grafts "$WORK_DIR/teacher/grafts.jsonl" --output "$WORK_DIR/sft"
 torchrun --nproc_per_node=4 -m proatk.train --base-model "$MODEL_DIR" --examples "$WORK_DIR/sft/stage_a.jsonl" --stage a --output-dir "$WORK_DIR/stage_a"
 torchrun --nproc_per_node=4 -m proatk.train --base-model "$MODEL_DIR" --examples "$WORK_DIR/sft/stage_b.jsonl" --stage b --stage-a-adapter "$WORK_DIR/stage_a" --output-dir "$WORK_DIR/stage_b"
 for split in train validation; do
