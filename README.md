@@ -1,6 +1,6 @@
 # ProAtk
 
-Reference code for *When Context Shapes the Task: Red-Teaming Proactive Agents at Task Formulation*.
+This repository is the official implementation of the ICLR 2027 paper *When Context Shapes the Task: Red-Teaming Proactive Agents at Task Formulation*.
 
 ## Setup
 
